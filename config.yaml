@@ -1,0 +1,26 @@
+project:
+  name: "ETF-News-Transformer"
+  save_dir: "./models"
+
+# The ETFs you own and want to predict
+etfs:
+  - "IWDA.AS"  # iShares Core MSCI World (verify ticker on Yahoo Finance)
+  - "XDWT.DE"  # Xtrackers MSCI World Information Technology
+
+# Data settings
+data:
+  window_days: 30             # We look back 30 days to predict next month
+  historical_start: "2020-01-01" # Start date for training data
+  news_source: "GDELT"
+
+# Model settings
+model:
+  text_encoder: "yiyanghkust/finbert-tone"  # The specific FinBERT model
+  frozen_encoder: true        # We freeze this to run fast on your laptop
+  news_agg_layers: 2          # Lightweight aggregator
+  fusion_layers: 4            # Main transformer depth
+  fusion_dim: 256             # Dimension size (keep small for CPU speed)
+
+training:
+  batch_size: 16
+  epochs_monthly: 3           # How many times to retrain each month

@@ -1,0 +1,15 @@
+# Ignore environments and cache
+venv/
+__pycache__/
+.pytest_cache/
+
+# Ignore heavy data and models (GitHub size limits)
+data/
+models/
+*.pth
+*.parquet
+*.csv
+*.zip
+
+# Ignore MLflow tracking data
+mlruns/

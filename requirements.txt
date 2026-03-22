@@ -1,0 +1,9 @@
+torch                 # The AI framework (PyTorch)
+transformers          # For FinBERT (HuggingFace)
+yfinance              # For downloading ETF prices
+pandas                # For handling data tables (CSVs)
+numpy                 # For math operations
+scikit-learn          # For simple metrics
+pyyaml                # To read the config file
+tqdm                  # Progress bars
+requests              # To download GDELT files
